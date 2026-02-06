@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  /* FinSet Light Theme */
+  --background: #F3F3F7; /* Light grayish background */
+  --foreground: #1e1e24; /* Dark text */
+
+  /* Cards are white with soft shadow */
+  --card: #ffffff;
+  --card-foreground: #1e1e24;
+  
+  --popover: #ffffff;
+  --popover-foreground: #1e1e24;
+
+  /* Primary Brand - FinSet Purple */
+  --primary: #6366f1; /* Indigo 500/600ish */
+  --primary-foreground: #ffffff;
+
+  /* Secondary */
+  --secondary: #ffffff;
+  --secondary-foreground: #1e1e24;
+
+  /* Muted */
+  --muted: #e0e0e6;
+  --muted-foreground: #9ca3af;
+
+  /* Accent - often used for hover states in lists */
+  --accent: #edeffc; /* Very light purple tint */
+  --accent-foreground: #6366f1;
+
+  /* Destructive */
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  /* Borders & Inputs */
+  --border: #eaecf0;
+  --input: #eaecf0;
+  
+  /* Ring for focus */
+  --ring: #6366f1;
+
+  --radius: 1rem; /* More rounded 2x */
+}
+
+/* We will focus on Light Mode as primary for FinSet, but keep Dark Mode functional */
+.dark {
+  --background: #0f1014;
+  --foreground: #f3f3f7;
+
+  --card: #18181b;
+  --card-foreground: #f3f3f7;
+
+  --popover: #18181b;
+  --popover-foreground: #f3f3f7;
+
+  --primary: #818cf8; /* Lighter Indigo */
+  --primary-foreground: #ffffff;
+
+  --secondary: #27272a;
+  --secondary-foreground: #f3f3f7;
+
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+
+  --accent: #27272a;
+  --accent-foreground: #f3f3f7;
+
+  --destructive: #7f1d1d;
+  --destructive-foreground: #f3f3f7;
+
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #818cf8;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    min-height: 100vh;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass {
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}

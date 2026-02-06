@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String   // Hashed
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  transactions Transaction[]
+  debtors      Debtor[]
+}
+
+// Daily Ledger
+model Transaction {
+  id          String   @id @default(uuid())
+  amount      Decimal
+  type        String   // INCOME, EXPENSE
+  category    String
+  description String?
+  date        DateTime @default(now())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+}
+
+// "The Lending Vault"
+model Debtor {
+  id        String   @id @default(uuid())
+  name      String
+  phone     String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  loans     Loan[]
+  createdAt DateTime @default(now())
+}
+
+model Loan {
+  id             String      @id @default(uuid())
+  amount         Decimal     // Original Amount
+  interestRate   Decimal?    @default(0.0)      // Optional Interest %
+  dateGiven      DateTime    
+  dueDate        DateTime?
+  status         String      @default("ACTIVE")
+  debtorId       String
+  debtor         Debtor      @relation(fields: [debtorId], references: [id])
+  repayments     Repayment[]
+}
+
+// Audit Trail for Repayments
+model Repayment {
+  id        String   @id @default(uuid())
+  amount    Decimal
+  date      DateTime @default(now())
+  loanId    String
+  loan      Loan     @relation(fields: [loanId], references: [id])
+  note      String?  // Optional note like "Bank transfer"
+}

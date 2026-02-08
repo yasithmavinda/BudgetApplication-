@@ -10,7 +10,8 @@ import {
   History,
   Settings,
   PieChart,
-  ShieldCheck
+  ShieldCheck,
+  Split
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -19,6 +20,7 @@ const navItems = [
   { name: 'Daily Ledger', href: '/app/ledger', icon: Wallet },
   { name: 'Lending Vault', href: '/app/lending', icon: Users },
   { name: 'Reports', href: '/app/reports', icon: PieChart },
+  { name: 'Debt Simplifier', href: '/app/tools/split', icon: Split },
   { name: 'History', href: '/app/history', icon: History },
 ];
 

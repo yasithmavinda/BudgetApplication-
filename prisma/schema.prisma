@@ -26,6 +26,9 @@ model Transaction {
   type        String   // INCOME, EXPENSE
   category    String
   description String?
+  name        String?
+  linkName    String?
+  link        String?
   date        DateTime @default(now())
   userId      String
   user        User     @relation(fields: [userId], references: [id])

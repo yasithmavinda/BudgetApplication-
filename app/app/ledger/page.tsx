@@ -5,12 +5,19 @@ import { formatLKR } from '@/lib/utils';
 import { format } from 'date-fns';
 import { ArrowDownLeft, ArrowUpRight } from 'lucide-react';
 
+import ReportDownloadWrapper from '@/components/reports/ReportDownloadWrapper';
+
 export default async function LedgerPage() {
-  const transactions = await db.transaction.findMany({
+  const rawTransactions = await db.transaction.findMany({
     orderBy: {
       date: 'desc',
     },
   });
+
+  const transactions = rawTransactions.map(t => ({
+    ...t,
+    amount: Number(t.amount)
+  }));
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700 p-2">
@@ -18,6 +25,9 @@ export default async function LedgerPage() {
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight text-foreground">Daily Ledger</h1>
           <p className="text-muted-foreground mt-1">Track your income and expenses in real-time</p>
+        </div>
+        <div className="flex items-center gap-2">
+          <ReportDownloadWrapper transactions={transactions} />
         </div>
       </div>
 
@@ -64,7 +74,7 @@ export default async function LedgerPage() {
                       <td className="px-4 py-4 text-muted-foreground">
                         {tx.category}
                       </td>
-                      <td className={`px-4 py-4 text-right font-bold group-hover:rounded-r-2xl ${tx.type === 'INCOME' ? 'text-emerald-600' : 'text-foreground'
+                      <td className={`px-4 py-4 text-right font-bold ${tx.type === 'INCOME' ? 'text-emerald-600' : 'text-foreground'
                         }`}>
                         {tx.type === 'INCOME' ? '+' : '-'}{formatLKR(Number(tx.amount))}
                       </td>

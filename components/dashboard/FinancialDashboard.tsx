@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   Wallet,
   TrendingUp,
@@ -55,6 +56,7 @@ export default function FinancialDashboard({ initialSummary, recentTransactions,
   const [mounted, setMounted] = useState(false);
   const [transactionOpen, setTransactionOpen] = useState(false);
   const [transactionType, setTransactionType] = useState<'INCOME' | 'EXPENSE'>('EXPENSE');
+  const router = useRouter();
 
   // Fix for Recharts hydration mismatch in Next.js
   useEffect(() => {
@@ -274,7 +276,7 @@ export default function FinancialDashboard({ initialSummary, recentTransactions,
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-lg font-bold">Recent transactions</CardTitle>
             <div className="flex gap-2">
-              <Button variant="outline" className="h-8 text-xs font-bold border-indigo-200 text-indigo-700 hover:bg-indigo-50 hover:text-indigo-800 dark:border-indigo-800 dark:text-indigo-400 dark:hover:bg-indigo-900/50">See all</Button>
+              <Button variant="outline" className="h-8 text-xs font-bold border-indigo-200 text-indigo-700 hover:bg-indigo-50 hover:text-indigo-800 dark:border-indigo-800 dark:text-indigo-400 dark:hover:bg-indigo-900/50" onClick={() => router.push('/app/history')}>See all</Button>
             </div>
           </CardHeader>
           <CardContent>

@@ -46,6 +46,36 @@ export async function getMonthlyReportData() {
     value,
   }));
 
+  // Daily Breakdown
+  const dailyData: Record<string, { income: number; expense: number }> = {};
+
+  // Initialize all days of the month to 0
+  let currentDate = new Date(start);
+  while (currentDate <= end) {
+    const dateStr = currentDate.toISOString().split('T')[0];
+    dailyData[dateStr] = { income: 0, expense: 0 };
+    currentDate.setDate(currentDate.getDate() + 1);
+  }
+
+  transactions.forEach(t => {
+    const dateStr = t.date.toISOString().split('T')[0];
+    if (dailyData[dateStr]) {
+      if (t.type === 'INCOME') {
+        dailyData[dateStr].income += Number(t.amount);
+      } else {
+        dailyData[dateStr].expense += Number(t.amount);
+      }
+    }
+  });
+
+  const dailyBreakdown = Object.entries(dailyData)
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([date, values]) => ({
+      date: new Date(date).toLocaleDateString('en-US', { day: 'numeric', month: 'short' }),
+      income: values.income,
+      expense: values.expense,
+    }));
+
   return {
     month: now.toLocaleString('default', { month: 'long', year: 'numeric' }),
     summary: {
@@ -53,6 +83,7 @@ export async function getMonthlyReportData() {
       totalExpense,
       balance: totalIncome - totalExpense,
     },
+    dailyBreakdown,
     categoryBreakdown,
     transactions: transactions.map(t => ({
       date: t.date.toISOString().split('T')[0],

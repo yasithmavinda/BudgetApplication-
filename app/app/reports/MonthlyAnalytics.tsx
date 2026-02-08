@@ -28,11 +28,12 @@ interface MonthlyAnalyticsProps {
       balance: number;
     };
     categoryBreakdown: { name: string; value: number }[];
+    dailyBreakdown: { date: string; income: number; expense: number }[];
   };
 }
 
 export default function MonthlyAnalytics({ data }: MonthlyAnalyticsProps) {
-  const { summary, categoryBreakdown } = data;
+  const { summary, categoryBreakdown, dailyBreakdown } = data;
 
   const comparisonData = [
     { name: 'Income', amount: summary.totalIncome },
@@ -110,7 +111,8 @@ export default function MonthlyAnalytics({ data }: MonthlyAnalyticsProps) {
                     </Pie>
                     <Tooltip
                       formatter={(value: number | undefined) => formatLKR(value ?? 0)}
-                      contentStyle={{ backgroundColor: 'hsl(var(--background))', borderColor: 'hsl(var(--border))', borderRadius: '8px' }}
+                      contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border))', borderRadius: '12px', color: 'hsl(var(--foreground))' }}
+                      itemStyle={{ color: 'hsl(var(--foreground))' }}
                     />
                     <Legend verticalAlign="bottom" height={36} />
                   </PieChart>
@@ -140,6 +142,8 @@ export default function MonthlyAnalytics({ data }: MonthlyAnalyticsProps) {
                   <Tooltip
                     formatter={(value: number | undefined) => formatLKR(value ?? 0)}
                     cursor={{ fill: 'transparent' }}
+                    contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border))', borderRadius: '12px', color: 'hsl(var(--foreground))' }}
+                    itemStyle={{ color: 'hsl(var(--foreground))' }}
                   />
                   <Bar dataKey="amount" radius={[4, 4, 0, 0]}>
                     {comparisonData.map((entry, index) => (
@@ -152,6 +156,34 @@ export default function MonthlyAnalytics({ data }: MonthlyAnalyticsProps) {
           </CardContent>
         </Card>
       </div>
+
+      {/* Daily Income & Expenses Chart */}
+      <Card className="shadow-sm">
+        <CardHeader>
+          <CardTitle>Daily Income & Expenses</CardTitle>
+          <CardDescription>Track your daily financial activity</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="h-80 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={dailyBreakdown}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.3} />
+                <XAxis dataKey="date" axisLine={false} tickLine={false} />
+                <YAxis axisLine={false} tickLine={false} tickFormatter={(val) => `Rs.${val / 1000}k`} />
+                <Tooltip
+                  formatter={(value: number | undefined) => formatLKR(value ?? 0)}
+                  cursor={{ fill: 'transparent' }}
+                  contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border))', borderRadius: '12px', color: 'hsl(var(--foreground))' }}
+                  itemStyle={{ color: 'hsl(var(--foreground))' }}
+                />
+                <Legend />
+                <Bar dataKey="income" fill="#10b981" radius={[4, 4, 0, 0]} name="Income" />
+                <Bar dataKey="expense" fill="#ef4444" radius={[4, 4, 0, 0]} name="Expense" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
